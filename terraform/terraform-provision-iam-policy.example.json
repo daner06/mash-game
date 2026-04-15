@@ -1,0 +1,66 @@
+{
+  "Version": "2012-10-17",
+  "Comment": "Attach to the IAM user or role that runs terraform apply (not the deployer). Replace YOUR_ACCOUNT_ID. Bucket name must match variables: {prefix}-{project_name}-{environment} (default cd-mash-game-dev).",
+  "Statement": [
+    {
+      "Sid": "S3BucketTerraformAndDeploy",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:DeleteBucket",
+        "s3:GetBucketAcl",
+        "s3:GetBucketLocation",
+        "s3:GetBucketVersioning",
+        "s3:PutBucketVersioning",
+        "s3:GetBucketPublicAccessBlock",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:GetBucketPolicy",
+        "s3:PutBucketPolicy",
+        "s3:DeleteBucketPolicy",
+        "s3:GetBucketTagging",
+        "s3:PutBucketTagging",
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::cd-mash-game-dev",
+        "arn:aws:s3:::cd-mash-game-dev/*"
+      ]
+    },
+    {
+      "Sid": "CloudFrontCreateUsesStar",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:CreateDistribution",
+        "cloudfront:CreateOriginAccessControl"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudFrontManageAndInvalidate",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:GetOriginAccessControl",
+        "cloudfront:UpdateOriginAccessControl",
+        "cloudfront:DeleteOriginAccessControl",
+        "cloudfront:ListOriginAccessControls",
+        "cloudfront:GetDistribution",
+        "cloudfront:GetDistributionConfig",
+        "cloudfront:UpdateDistribution",
+        "cloudfront:DeleteDistribution",
+        "cloudfront:TagResource",
+        "cloudfront:ListTagsForResource",
+        "cloudfront:UntagResource",
+        "cloudfront:CreateInvalidation",
+        "cloudfront:GetInvalidation",
+        "cloudfront:ListInvalidations"
+      ],
+      "Resource": [
+        "arn:aws:cloudfront::YOUR_ACCOUNT_ID:distribution/*",
+        "arn:aws:cloudfront::YOUR_ACCOUNT_ID:origin-access-control/*"
+      ]
+    }
+  ]
+}
