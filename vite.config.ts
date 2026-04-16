@@ -15,13 +15,16 @@ const viteConfig = defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  optimizeDeps: {
+    exclude: ['@mlc-ai/web-llm'],
+  },
 })
 
 export default mergeConfig(
   viteConfig,
   defineTestConfig({
-    test: {
-      environment: 'node',
-    },
+    test: { environment: 'node' },
   }),
 )
+
+

@@ -18,11 +18,23 @@
         v-for="(cat, idx) in categories"
         :key="idx"
         class="cat-status"
-        :aria-label="`${cat.name}: ${cat.finalValue ?? cat.options.length + ' options remaining'}`"
+        :aria-label="
+          cat.finalValue != null
+            ? `${cat.name}: ${cat.finalValue}`
+            : `${cat.name}: ${cat.options.length} option${cat.options.length === 1 ? '' : 's'} remaining`
+        "
       >
         <span class="cat-name" aria-hidden="true">{{ cat.name }}</span>
         <span v-if="cat.finalValue" class="cat-final" aria-hidden="true">{{ cat.finalValue }}</span>
-        <span v-else class="cat-remaining" aria-hidden="true">{{ cat.options.length }} left</span>
+        <Transition v-else name="cat-count" mode="out-in">
+          <span
+            :key="`${idx}-${cat.options.length}`"
+            class="cat-remaining"
+            aria-hidden="true"
+          >
+            {{ cat.options.length }} left
+          </span>
+        </Transition>
       </div>
     </div>
   </div>

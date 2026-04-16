@@ -9,6 +9,8 @@ yarn install
 yarn dev
 ```
 
+**AI Suggest** runs [WebLLM](https://webllm.mlc.ai/) in the browser (`Llama-3.2-1B-Instruct`): you need **WebGPU** (e.g. current Chrome/Edge). The first run downloads the model; without WebGPU or if generation fails, the app falls back to built-in random lists.
+
 ## Deploy to AWS
 
 Static site on **S3 + CloudFront** (Terraform). Same split as the [langgraph backend](https://github.com/daner06/langgraph-agent-lambda-workflow/tree/main/backend): **admin** runs Terraform; **deployer** runs `deploy.sh` (build, S3 sync, CloudFront invalidation).

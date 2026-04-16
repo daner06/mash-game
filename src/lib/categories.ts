@@ -1,4 +1,5 @@
 import type { MashCategory } from '../types';
+import { MASH_CATEGORY_COUNT } from '../config/mashGame';
 
 export const DEFAULT_OPTIONS = {
   home: ['Mansion', 'Apartment', 'Houseboat', 'Igloo', 'Castle'],
@@ -49,6 +50,12 @@ export const CATEGORY_DEFINITIONS: Omit<MashCategory, 'finalValue'>[] = [
     placeholder: 'Tesla, Bicycle, Limo, Go Kart, Spaceship',
   },
 ];
+
+if (CATEGORY_DEFINITIONS.length !== MASH_CATEGORY_COUNT) {
+  throw new Error(
+    `CATEGORY_DEFINITIONS has ${CATEGORY_DEFINITIONS.length} entries but MASH_CATEGORY_COUNT is ${MASH_CATEGORY_COUNT}`,
+  );
+}
 
 export const buildInitialCategories = (): MashCategory[] =>
   CATEGORY_DEFINITIONS.map((def) => ({

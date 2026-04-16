@@ -17,6 +17,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.82",
     "pinia": "^3.0.4",
     "vue": "^3.5.31"
   },

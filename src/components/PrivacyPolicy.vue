@@ -14,12 +14,27 @@
       <li><code>mash-cookie-accepted</code> — records that you dismissed this notice.</li>
       <li>
         <code>mash-game-history</code> — your past game results (player name, category outcomes,
-        timestamp). Kept entirely on your device and never transmitted.
+        optional AI-generated story text, timestamp). Kept entirely on your device and never
+        transmitted to us.
       </li>
     </ul>
     <p>
       We do <strong>not</strong> use cookies, analytics, tracking pixels, or any third-party
       scripts.
+    </p>
+
+    <h2>Optional on-device AI</h2>
+    <p>
+      If you use <strong>AI Suggest</strong> or <strong>Tell my story</strong>, a language model runs
+      <strong>in your browser</strong> using WebGPU. Your prompts (for example your name and
+      fortune text) are processed on your device; they are <strong>not</strong> sent to this
+      site's servers.
+    </p>
+    <p>
+      The first time you use these features, the browser may <strong>download model files</strong>
+      from the model provider&rsquo;s infrastructure (for example MLC / Hugging Face CDNs). That
+      works like loading any large asset: the provider may see standard technical data such as IP
+      address for that request, the same way CloudFront does for this site.
     </p>
 
     <h2>CloudFront access logs</h2>

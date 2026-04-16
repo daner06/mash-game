@@ -1,3 +1,5 @@
+import { AI_SUGGESTIONS_PER_CATEGORY } from '../config/mashGame';
+
 const words = {
   adjectives: [
     'Ancient',
@@ -115,7 +117,7 @@ const pickN = <T>(arr: T[], n: number): T[] => {
 };
 
 const generateHome = (): string[] => {
-  const count = 5;
+  const count = AI_SUGGESTIONS_PER_CATEGORY;
   const pool = words.nouns.home.map((n) => {
     if (Math.random() > 0.5) return `${pick(words.adjectives)} ${n}`;
     return n;
@@ -123,20 +125,21 @@ const generateHome = (): string[] => {
   return pickN(pool, count);
 };
 
-const generatePartner = (): string[] => pickN(words.nouns.partner, 5);
+const generatePartner = (): string[] =>
+  pickN(words.nouns.partner, AI_SUGGESTIONS_PER_CATEGORY);
 
-const generateKids = (): string[] => pickN(words.kidCounts, 5);
+const generateKids = (): string[] => pickN(words.kidCounts, AI_SUGGESTIONS_PER_CATEGORY);
 
-const generateJob = (): string[] => pickN(words.nouns.job, 5);
+const generateJob = (): string[] => pickN(words.nouns.job, AI_SUGGESTIONS_PER_CATEGORY);
 
-const generateSalary = (): string[] => pickN(words.salaries, 5);
+const generateSalary = (): string[] => pickN(words.salaries, AI_SUGGESTIONS_PER_CATEGORY);
 
 const generateCar = (): string[] => {
   const pool = words.nouns.car.map((n) => {
     if (Math.random() > 0.6) return `${pick(words.adjectives)} ${n}`;
     return n;
   });
-  return pickN(pool, 5);
+  return pickN(pool, AI_SUGGESTIONS_PER_CATEGORY);
 };
 
 export type CategoryKey = 'home' | 'partner' | 'kids' | 'job' | 'salary' | 'car';

@@ -15,10 +15,12 @@
 }
 
 .mash-game h1 {
+  display: inline-block;
   font-size: clamp(1.8rem, 8vw, 3rem);
   font-weight: 800;
   letter-spacing: 0.2em;
   margin: 0;
+  margin-right: -0.2em;
   color: #111;
   white-space: nowrap;
 }
@@ -88,7 +90,7 @@
 
 .mash-game .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: clamp(8px, 2vw, 16px);
   margin-bottom: clamp(16px, 4vw, 32px);
 }
@@ -111,12 +113,14 @@
   white-space: nowrap;
 }
 
-.mash-game .category-block input {
+.mash-game .category-block textarea {
   width: 100%;
+  min-height: 4.5em;
   padding: 8px 10px;
   border: 1.5px solid #e0e0e0;
   border-radius: 8px;
   font-size: clamp(0.78rem, 2.5vw, 0.88rem);
+  line-height: 1.45;
   color: #111;
   background: #fafafa;
   outline: none;
@@ -124,9 +128,12 @@
   font-family: inherit;
   box-sizing: border-box;
   min-width: 0;
+  resize: vertical;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
-.mash-game .category-block input:focus {
+.mash-game .category-block textarea:focus {
   border-color: #111;
   background: #fff;
   box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
@@ -246,12 +253,20 @@
 
 .mash-game .spinner {
   display: inline-block;
+  flex-shrink: 0;
   width: 14px;
   height: 14px;
   border: 2px solid #aaa;
   border-top-color: #333;
   border-radius: 50%;
   animation: mash-spin 0.6s linear infinite;
+}
+
+/* Space between spinner and label when both sit in the same control */
+.mash-game button:has(.spinner) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 @keyframes mash-spin {
@@ -323,8 +338,46 @@
 }
 
 .mash-game .cat-remaining {
+  display: inline-block;
   font-size: clamp(0.75rem, 2.5vw, 0.85rem);
   color: #aaa;
+}
+
+.mash-game .cat-count-enter-active,
+.mash-game .cat-count-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.mash-game .cat-count-enter-from {
+  opacity: 0;
+  transform: scale(0.88) translateY(-6px);
+}
+
+.mash-game .cat-count-leave-to {
+  opacity: 0;
+  transform: scale(0.88) translateY(6px);
+}
+
+@keyframes mash-cat-flash {
+  0%,
+  100% {
+    background: #fafafa;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  40% {
+    /* Single solid hue — soft sky blue */
+    background: #e3f2fd;
+    box-shadow:
+      inset 0 0 0 1px rgba(25, 118, 210, 0.18),
+      inset 0 0 18px rgba(25, 118, 210, 0.08);
+  }
+}
+
+.mash-game .status-grid .cat-status:has(.cat-count-enter-active),
+.mash-game .status-grid .cat-status:has(.cat-count-leave-active) {
+  animation: mash-cat-flash 0.38s ease;
 }
 
 .mash-game .fortune-card {
@@ -364,6 +417,72 @@
   min-width: 0;
 }
 
+.mash-game .story-section {
+  border: 1.5px solid #e8e8e8;
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 18px);
+  margin-bottom: 24px;
+  background: #fff;
+}
+
+.mash-game .story-heading {
+  font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #111;
+}
+
+.mash-game .story-error {
+  margin: 0 0 10px;
+  color: #b71c1c;
+  font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+}
+
+.mash-game .story-status {
+  margin: 0 0 10px;
+  color: #666;
+  font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+}
+
+.mash-game .story-text {
+  font-size: clamp(0.82rem, 2.4vw, 0.95rem);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  margin: 0 0 14px;
+  color: #222;
+}
+
+.mash-game .story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.mash-game .history-story {
+  margin: 0;
+  padding: 12px clamp(12px, 3vw, 16px) 16px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.mash-game .history-story-label {
+  margin: 0 0 8px;
+  font-size: clamp(0.72rem, 2.2vw, 0.78rem);
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mash-game .history-story-text {
+  margin: 0;
+  font-size: clamp(0.78rem, 2.3vw, 0.88rem);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #333;
+}
+
 .mash-game .result-actions {
   display: flex;
   gap: 8px;
@@ -387,7 +506,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 0;
 }
 
 .mash-game .history-card {
@@ -419,7 +538,9 @@
 .mash-game .history-date {
   font-size: clamp(0.7rem, 2vw, 0.78rem);
   color: #aaa;
-  white-space: nowrap;
+  text-align: right;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .mash-game .btn-delete {
@@ -489,4 +610,5 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  padding-top: 24px;
 }

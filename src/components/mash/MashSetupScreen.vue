@@ -8,12 +8,14 @@
     <div class="categories-grid" role="group" aria-label="Category options">
       <div v-for="(category, idx) in categories" :key="idx" class="category-block">
         <label :for="`cat-${idx}`">{{ category.name }}</label>
-        <input
+        <textarea
           :id="`cat-${idx}`"
-          :value="category.options.join(', ')"
+          v-model="drafts[idx]"
           :placeholder="category.placeholder"
           :aria-label="`${category.name} options, comma-separated`"
-          @input="emit('update-options', idx, ($event.target as HTMLInputElement).value)"
+          rows="3"
+          autocomplete="off"
+          spellcheck="false"
         />
       </div>
     </div>
@@ -45,6 +47,12 @@
         </button>
         <button class="btn-primary" type="button" @click="emit('start')">Reveal my fate</button>
       </div>
+      <p v-if="isGenerating && suggestStatus" class="suggest-status" aria-live="polite">
+        {{ suggestStatus }}
+      </p>
+      <p v-if="setupError" class="setup-error" role="alert">
+        {{ setupError }}
+      </p>
     </div>
   </div>
 </template>
@@ -56,18 +64,37 @@ defineProps<{
   playerName: string
   categories: MashCategory[]
   isGenerating: boolean
+  suggestStatus: string
+  setupError: string | null
 }>()
+
+const drafts = defineModel<string[]>('drafts', { required: true })
 
 const magicNumber = defineModel<number>('magicNumber', { required: true })
 
 const emit = defineEmits<{
-  'update-options': [categoryIdx: number, value: string]
   suggest: []
   start: []
 }>()
 </script>
 
-<style>
+<style scoped>
+.suggest-status {
+  width: 100%;
+  margin: 10px 0 0;
+  font-size: clamp(0.72rem, 2vw, 0.8rem);
+  color: #888;
+  line-height: 1.4;
+}
+
+.setup-error {
+  width: 100%;
+  margin: 10px 0 0;
+  font-size: clamp(0.78rem, 2vw, 0.85rem);
+  color: #b33;
+  line-height: 1.4;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

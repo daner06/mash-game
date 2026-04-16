@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { MASH_CATEGORY_COUNT } from '../config/mashGame';
 import {
   DEFAULT_OPTIONS,
   CATEGORY_DEFINITIONS,
@@ -7,8 +8,8 @@ import {
 } from './categories';
 
 describe('DEFAULT_OPTIONS', () => {
-  it('has exactly 6 categories', () => {
-    expect(Object.keys(DEFAULT_OPTIONS)).toHaveLength(6);
+  it('matches MASH_CATEGORY_COUNT', () => {
+    expect(Object.keys(DEFAULT_OPTIONS)).toHaveLength(MASH_CATEGORY_COUNT);
   });
 
   it('each category has at least 3 options', () => {

@@ -13,7 +13,7 @@
       <li v-for="entry in entries" :key="entry.id" class="history-card">
         <div class="history-card-header">
           <span class="history-name">{{ entry.playerName }}</span>
-          <span class="history-date">{{ formatDate(entry.playedAt) }}</span>
+          <span class="history-date">{{ formatPlayedAt(entry.playedAt) }}</span>
           <button
             class="btn-delete"
             type="button"
@@ -29,6 +29,10 @@
             <span class="history-result-value">{{ r.value }}</span>
           </li>
         </ul>
+        <div v-if="entry.story" class="history-story">
+          <p class="history-story-label">Story</p>
+          <p class="history-story-text">{{ entry.story }}</p>
+        </div>
       </li>
     </ul>
 
@@ -43,7 +47,7 @@
 
 <script setup lang="ts">
 import type { SavedResult } from '../../lib/gameHistory'
-import { formatDate } from '../../lib/gameHistory'
+import { formatPlayedAt } from '../../lib/gameHistory'
 
 defineProps<{
   entries: SavedResult[]
